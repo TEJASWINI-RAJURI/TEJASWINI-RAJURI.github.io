@@ -63,69 +63,54 @@ h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.12;letter-spacing:-.04em}
 .contact-links a:hover{border-color:var(--accent);background:#151827}
 footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:26px 7%;border-top:1px solid #1c2028;color:#747b88;font-size:.84rem}
 footer a{color:#aaa2ff}
-.hero-image {
-    display: flex;
-    justify-content: center;
+
+.hero {
+    min-height: 82vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.75fr);
+    grid-template-areas:
+        "copy photo"
+        "card photo";
+    column-gap: 45px;
+    row-gap: 22px;
     align-items: center;
+    padding: 45px 7%;
+    background: radial-gradient(circle at 78% 28%, #211b49 0, transparent 36%);
 }
 
-.hero-image img {
-    width: 340px;
-    height: 400px;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 45% 45% 25% 25%;
-    border: 3px solid #8b5cf6;
-    box-shadow: 0 0 35px rgba(139, 92, 246, 0.4);
+.hero-copy {
+    grid-area: copy;
+    min-width: 0;
 }
 
-@media (max-width: 768px) {
-    .hero-image img {
-        width: 260px;
-        height: 310px;
-    }
-}
-
-/* Hero photo: smaller, right-aligned and visible on first load */
 .hero-image {
+    grid-area: photo;
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    flex: 0 0 35%;
-    max-width: 35%;
-    margin-left: auto;
-    padding-right: 20px;
+    width: 100%;
+    max-width: 300px;
+    justify-self: end;
+    min-width: 0;
 }
 
 .hero-image img {
     display: block;
-    width: min(100%, 285px);
-    height: 350px;
+    width: 100%;
+    max-width: 270px;
+    height: 330px;
     object-fit: cover;
     object-position: center top;
     border-radius: 24px;
-    border: 2px solid #8b5cf6;
-    box-shadow: 0 0 25px rgba(139, 92, 246, 0.25);
+    border: 2px solid var(--purple);
+    box-shadow: 0 0 28px rgba(139, 124, 255, 0.25);
 }
 
-/* Prevent unwanted horizontal scrolling */
-html, body {
-    overflow-x: hidden;
-}
-
-/* Smaller screens */
-@media (max-width: 768px) {
-    .hero-image {
-        max-width: 100%;
-        flex: 0 0 100%;
-        justify-content: center;
-        padding: 20px 0;
-    }
-
-    .hero-image img {
-        width: 230px;
-        height: 285px;
-    }
+.hero-card {
+    grid-area: card;
+    max-width: 520px;
+    width: 100%;
+    padding: 22px;
 }
 
 @media(max-width:900px){.nav{align-items:flex-start;flex-direction:column}.nav nav{gap:13px}.hero{grid-template-columns:1fr;min-height:auto;padding-top:70px}.hero-card{max-width:520px}.activity-grid{grid-template-columns:1fr 1fr}}
